@@ -1,26 +1,64 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f4efe6;
+  --surface: #fffaf0;
+  --surface-2: #f3e8d4;
+  --surface-3: #ead7bd;
+  --text: #112433;
+  --muted: #4a677a;
+  --brand: #0f8b8d;
+  --brand-strong: #0a6f71;
+  --accent: #ef8354;
+  --border: #dfc9a8;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-heading);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+[data-theme="dark"] {
+  --bg: #0f1720;
+  --surface: #13212d;
+  --surface-2: #1b2c3b;
+  --surface-3: #234057;
+  --text: #f1f7ff;
+  --muted: #a9c0d4;
+  --brand: #22b8b8;
+  --brand-strong: #179393;
+  --accent: #ff9f6e;
+  --border: #244259;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  background: radial-gradient(circle at 10% 10%, color-mix(in oklab, var(--accent) 16%, transparent), transparent 40%),
+    radial-gradient(circle at 90% 20%, color-mix(in oklab, var(--brand) 18%, transparent), transparent 35%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font-body), sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading), sans-serif;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--surface-3) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--surface-3);
+  border-radius: 999px;
 }
